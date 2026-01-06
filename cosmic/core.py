@@ -230,7 +230,7 @@ class Orchestrator:
         Returns:
             Array (n_entities, n_dims) des forces totales
         """
-        total_forces = np.zeros_like(self.entities.states)
+        total_forces = np.zeros_like(self.entities.states).astype(np.float64)
         
         for law in self.laws:
             forces = law.compute(self.entities)
